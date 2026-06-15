@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador de Senha - Modelo 2</title>
+    <style>
+        /* Estilização moderna e centralizada */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #eef2f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .cartao {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            width: 320px;
+            text-align: center;
+        }
+
+        h3 {
+            margin-top: 0;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        /* Quando o usuário clica no input */
+        input:focus {
+            border-color: #007bff;
+        }
+
+        /* Caixa de status que vai mudar de cor */
+        .status-container {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            background: #f8f9fa;
+            color: #6c757d;
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body>
+
+<div class="cartao">
+    <h3>Verificador de Senha</h3>
+    <input type="password" id="campo-senha" placeholder="Digite sua senha...">
+    <div id="status" class="status-container">Esperando senha...</div>
+</div>
+
+<script>
+    // Captura os elementos da tela
+    const campo = document.getElementById('campo-senha');
+    const status = document.getElementById('status');
+
+    // Executa a função imediatamente a cada tecla digitada
+    campo.addEventListener('input', () => {
+        const valor = campo.value;
+        
+        // Se o campo estiver vazio, reseta para o estado inicial
+        if (valor.length === 0) {
+            status.textContent = "Esperando senha...";
+            status.style.background = "#f8f9fa";
+            status.style.color = "#6c757d";
+            return;
+        }
+
+        let pontos = 0;
+
+        // Regras de validação (Ganha 1 ponto por regra atendida)
+        if (valor.length >= 6) pontos++;       // Pelo menos 6 caracteres
+        if (/[A-Z]/.test(valor)) pontos++;     // Tem letra maiúscula
+        if (/[0-9]/.test(valor)) pontos++;     // Tem número
+        if (/[^A-Za-z0-9]/.test(valor)) pontos++; // Tem caractere especial (Ex: @, #, $)
+
+        // Aplica o resultado baseado nos pontos
+        if (pontos <= 1) {
+            status.textContent = "Senha Fraca ❌";
+            status.style.background = "#fde8e8"; // Vermelho claro
+            status.style.color = "#e53e3e";
+        } else if (pontos === 2 || pontos === 3) {
+            status.textContent = "Senha Média ⚠️";
+            status.style.background = "#fefcbf"; // Amarelo claro
+            status.style.color = "#b7791f";
+        } else if (pontos === 4) {
+            status.textContent = "Senha Forte 💪";
+            status.style.background = "#def7ec"; // Verde claro
+            status.style.color = "#03543f";
+        }
+    });
+</script>
+
+</body>
+</html>
